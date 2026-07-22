@@ -1,73 +1,117 @@
-
-*{
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-font-size: Arial;
-font-family: Arial, Helvetica, sans-serif
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
 }
-body{
-background-color: teal;
+body {
+    background-color: #f4f5f5; /* Yengil va toza och kulrang fon */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
 }
-.box{
-background-color: white;
-width: 300px;
-border-radius: 20px;
-text-align: center;
-margin: auto;
-margin-top: 80px;
-padding: 30px;
-}
-.box h1{
-font-size: 22px;
-letter-spacing: 1px;
-margin-bottom: 30px;
-text-shadow: 5px 5px 3px rgba(172, 224, 224, 0.47);
--webkit-text-stroke: 2px powderblue;
-color: powderblue;
-}
-.box input{
-    border: 1px solid rgba(128, 128, 128, 0.115) ;
-    border-color: 0,2px rgba(128, 128, 128, 0.607);
-    border-radius: 10px;
-    width: 100%;
-    margin-bottom: 20px;
-    padding: 8px;
-}
-.box input:hover{
-    border-color: 1px white;
+.box {
     background-color: white;
-    color : rgba(10, 76, 76, 0.696);
+    width: 380px;
+    border-radius: 16px;
+    text-align: center;
+    padding: 40px 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* Yengil soyalar */
+}
+.box h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    color: #6a28d5; /* Uzum binafsha rangi */
+    font-size: 28px;
+    letter-spacing: 1px;
+    text-transform: lowercase;
+    margin-bottom: 35px;
+}
+.box form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.box input.inp {
+    height: 45px;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 8px;
+    width: 100%;
+    padding: 0 15px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+.box input.inp:focus {
+    border-color: #6a28d5;
+    box-shadow: 0 0 0 3px rgba(106, 40, 213, 0.15); /* Binafsha rangli neon liniya */
+}
+.box input::placeholder {
+    color: rgba(128, 128, 128, 0.6);
+}
 
-    box-shadow: 0px 0px 3px rgb(6, 109, 234);
+/* Fayl yuklash qismi dizayni */
+.file-upload {
+    position: relative;
+    width: 100%;
 }
-.box input::placeholder{
-    color: rgba(128, 128, 128, 0.583);
+.file-upload label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 45px;
+    width: 100%;
+    background-color: #f4f5f5;
+    border: 1px dashed rgba(128, 128, 128, 0.4);
+    border-radius: 8px;
+    font-size: 14px;
+    color: #555;
+    cursor: pointer;
+    transition: background 0.2s;
 }
-.box button{
-    border: 1px solid teal;
-    padding: 8px;
-    width: 100px;
-    border-radius: 15px;
-    background-color: teal;
-    color: black;
-    transition: 0.3s;
-    
+.file-upload label:hover {
+    background-color: #eaeaea;
 }
-.box button:hover{
-    background-color: rgb(1, 92, 92);
-    color: white;
-    letter-spacing: 5px;
-    box-shadow: 0px 0px 3px rgb(10, 92, 92), 0px 0px 7px rgb(12, 194, 194);
-    text-shadow: 0px 0px 3px white;
+.file-upload input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
     cursor: pointer;
 }
-.box p{
-    font-size: 12px;
-    color: gray;
-    margin-top: 20px;
+
+/* Tugma */
+.box button {
+    height: 45px;
+    border: none;
+    width: 100%;
+    border-radius: 8px;
+    background-color: #6a28d5;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
 }
-.box p a{
+.box button:hover {
+    background-color: #521da8;
+}
+.box button:active {
+    transform: scale(0.98); /* Bosganda kichrayish effekti */
+}
+.box p {
+    font-size: 14px;
+    color: gray;
+    margin-top: 25px;
+}
+.box p a {
     text-decoration: none;
-    color: teal;
+    color: #6a28d5;
+    font-weight: bold;
+}
+.box p a:hover {
+    text-decoration: underline;
 }

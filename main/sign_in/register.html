@@ -4,51 +4,84 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
-    <title>Shadow</title>
+    <title>Uzum Market — Ro'yxatdan o'tish</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="box">
-        <h1>Market</h1>
-        <form id="loginForm">
+        <h1>uzum market</h1>
+        <form id="registerForm">
             <input class="inp" id="userName" type="text" placeholder="Full Name" required>
             <input class="inp" id="email" type="email" placeholder="Email" required>
             <input class="inp" id="password" type="password" placeholder="Password" required>
+            
+            <div class="file-upload">
+                <label for="avatar">Profil rasmini yuklash</label>
+                <input id="avatar" type="file" required>
+            </div>
+            
             <button type="submit">Register</button>
         </form>
-        <p>Have a account? <a href="./login.html">Login</a></p>
-        
-        <script>
-            async function registerHandler(username, password, email) {
-                try {
-                    const result = await fetch('http://127.0.0.1:3000/api/users', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({ username, password, email }) 
-                    });
-                    return await result.json();
-                } catch (error) {
-                    console.error("Ошибка сети или сервера:", error);
-                }
-            }
-
-            document.getElementById('loginForm').addEventListener('submit', async function(e) {
-                e.preventDefault();
-                const userNameValue = document.getElementById('userName').value;
-                const passwordValue = document.getElementById('password').value;
-                const emailValue = document.getElementById('email').value;
-
-                if (userNameValue && passwordValue && emailValue) {
-                    const result = await registerHandler(userNameValue, passwordValue, emailValue);
-                    console.log("Ответ сервера: ", result);
-
-                    if (result.status === true){
-                        window.location.replace("/")
-                    }
-                }
-            });
-        </script>
+        <p>Have an account? <a href="./login.html">Login</a></p>
     </div>
+
+    <script>
+    function translateImageToBase64() {
+        const fileInput = document.getElementById('avatar');
+        const file = fileInput.files[0];
+        
+        if (!file) return null;
+
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = (error) => reject(error);
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function registerHandler(username, password, email, avatar) {
+        try {
+            const result = await fetch('http://localhost:3000/api/users', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username, password, email, avatar })
+            });
+            return await result.json();
+        } catch (error) {
+            console.error("Tarmoq yoki server xatosi:", error);
+        }
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const userNameValue = document.getElementById('userName').value;
+        const passwordValue = document.getElementById('password').value;
+        const emailValue = document.getElementById('email').value;
+        const avatarValue = document.getElementById('avatar').value;
+
+        if (userNameValue && passwordValue && emailValue && avatarValue) {
+            try {
+                const avatarBase64 = await translateImageToBase64();
+                const result = await registerHandler(userNameValue, passwordValue, emailValue, avatarBase64);
+                
+                console.log("Server javobi:", result);
+                
+                if (result && result.res && result.res.status === true) {
+                    window.location.replace("/main/sign_in/login.html");
+                } else {
+                    alert("Ro'yxatdan o'tish amalga oshmadi!");
+                }
+            } catch (error) {
+                console.error("Xatolik:", error);
+            }
+        }
+    });
+    </script>
 </body>
 </html>
