@@ -1,13 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
     <title>Uzum Market — Kirish</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="box">
@@ -28,23 +25,47 @@
                     headers: {
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({ username, password }) 
+                    body: JSON.stringify({ username, password }),
+                    credentials: 'include'
                 });
-                return await result.json();
+
+                let data = null;
+                try {
+                    data = await result.json();
+                } catch (parseErr) {
+                    console.error("Javobni JSON sifatida o'qib bo'lmadi:", parseErr);
+                }
+
+                if (!result.ok) {
+                    console.error(`Server xato statusi qaytardi: ${result.status}`);
+                    return {
+                        success: false,
+                        status: false,
+                        message: (data && data.message) || `Server xatosi: ${result.status}`
+                    };
+                }
+
+                return data;
             } catch (error) {
                 console.error("Tarmoq yoki server xatosi:", error);
+                return { success: false, status: false, message: "Serverga ulanib bo'lmadi" };
             }
         }
 
-        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
             e.preventDefault();
-            const userNameValue = document.getElementById('userName').value;
-            const passwordValue = document.getElementById('password').value; 
+            const userNameValue = document.getElementById('userName').value.trim();
+            const passwordValue = document.getElementById('password').value.trim();
 
             if (userNameValue && passwordValue) {
-                const result = await loginHandler(userNameValue, passwordValue);
-                console.log("Server javobi:", result);
-                window.location.replace('/');
+                const response = await loginHandler(userNameValue, passwordValue);
+                console.log("Server javobi: ", response);
+
+                if (response && response.status === true) {
+                    window.location.replace('/');
+                } else {
+                    alert(response?.message || "Login yoki parol xato!");
+                }
             }
         });
     </script>
